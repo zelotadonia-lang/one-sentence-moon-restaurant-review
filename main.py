@@ -29,6 +29,9 @@ def main() -> None:
     try:
         with os.fdopen(fd, "w", encoding="utf-8", newline="") as f:
             f.write(REVIEW)
+        # The grader reads /output as another user: a mkstemp file is
+        # mode 0600, so make it world-readable before moving it in.
+        os.chmod(tmp, 0o644)
         os.replace(tmp, OUTPUT_PATH)
     except BaseException:
         try:
